@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/raw/iris.csv
       hash: md5
-      md5: 013d0da08d6506664ce640459139176b
-      size: 3858
+      md5: 6980c3448b097cbbf594992eb6c82756
+      size: 3832
     - path: src/train.py
       hash: md5
       md5: 67128397296312560198cbf5ab75b570
@@ -24,5 +24,5 @@ stages:
       size: 21
     - path: models/model.pkl
       hash: md5
-      md5: b7c663cb6fa464f1cb1a6e91c8e8634b
-      size: 84561
+      md5: 3648c37a3a894b6132cb0be407e538c1
+      size: 88433
