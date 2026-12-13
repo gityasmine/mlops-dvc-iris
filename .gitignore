@@ -1,0 +1,9 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Données locales de MinIO (le stockage du remote, jamais dans Git)
+_minio/
+
+.DS_Store
