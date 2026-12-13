@@ -1,0 +1,14 @@
+$ dvc remote add -d storage s3://mlops-dvc
+Setting 'storage' as a default remote.
+$ dvc remote modify storage endpointurl http://localhost:9000
+$ dvc remote modify storage use_ssl false
+$ dvc remote modify storage region us-east-1
+
+$ cat .dvc/config
+[core]
+    remote = storage
+['remote "storage"']
+    url = s3://mlops-dvc
+    endpointurl = http://localhost:9000
+    use_ssl = false
+    region = us-east-1

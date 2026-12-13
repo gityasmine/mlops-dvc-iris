@@ -1,0 +1,5 @@
+# Contenu du bucket s3://mlops-dvc (stockage adressé par contenu : chemin = hash md5)
+    3858 o  s3://mlops-dvc/files/md5/01/3d0da08d6506664ce640459139176b
+   88433 o  s3://mlops-dvc/files/md5/36/48c37a3a894b6132cb0be407e538c1
+    3832 o  s3://mlops-dvc/files/md5/69/80c3448b097cbbf594992eb6c82756
+   84561 o  s3://mlops-dvc/files/md5/b7/c663cb6fa464f1cb1a6e91c8e8634b

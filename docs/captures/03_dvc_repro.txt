@@ -1,0 +1,27 @@
+$ dvc repro
+'data/raw/iris.csv.dvc' didn't change, skipping
+Running stage 'train':
+> python src/train.py data/raw/iris.csv models/model.pkl
+Modèle entraîné et sauvegardé dans models/model.pkl (accuracy test = 0.9000)
+Generating lock file 'dvc.lock'
+Updating lock file 'dvc.lock'
+To track the changes with git, run:
+	git add models/.gitignore dvc.lock
+To enable auto staging, run:
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+$ dvc metrics show
+Path          accuracy
+metrics.json  0.9
+
+$ dvc dag
++-----------------------+  
+| data/raw/iris.csv.dvc |  
++-----------------------+  
+            *              
+            *              
+            *              
+        +-------+          
+        | train |          
+        +-------+          

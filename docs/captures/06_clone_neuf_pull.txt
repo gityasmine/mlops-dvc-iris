@@ -1,0 +1,39 @@
+# Simulation d une autre machine : clone neuf depuis GitHub, sans aucune donnée locale
+$ git clone git@github.com:gityasmine/mlops-dvc-iris.git && cd mlops-dvc-iris
+$ ls data/raw            # seul le pointeur .dvc est dans Git
+iris.csv.dvc
+
+$ dvc pull
+2 files fetched and 2 files added
+$ ls data/raw models
+data/raw:
+iris.csv
+iris.csv.dvc
+
+models:
+model.pkl
+$ wc -l < data/raw/iris.csv     # v2 : 149 lignes + en-tête
+150
+$ dvc status
+Data and pipelines are up to date.
+
+# Retour à la version v1 des données
+$ git checkout v1 && dvc pull && dvc checkout
+2 files fetched and 2 files modified
+$ wc -l < data/raw/iris.csv     # v1 : 150 lignes + en-tête
+151
+$ dvc status
+Data and pipelines are up to date.
+
+# Retour à v2
+$ git checkout main && dvc checkout
+M       models/model.pkl
+$ wc -l < data/raw/iris.csv
+150
+
+# Reproductibilité en 1 commande : on supprime le modèle et on le reconstruit
+$ rm models/model.pkl && dvc repro
+Running stage 'train':
+Modèle entraîné et sauvegardé dans models/model.pkl (accuracy test = 0.9000)
+$ dvc status
+Data and pipelines are up to date.

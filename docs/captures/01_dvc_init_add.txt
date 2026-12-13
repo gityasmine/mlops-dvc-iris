@@ -1,0 +1,23 @@
+$ dvc init
+Initialized DVC repository.
+
+You can now commit the changes to git.
+
+$ git rm --cached data/raw/iris.csv   # le CSV était suivi par Git : on le confie à DVC
+rm 'data/raw/iris.csv'
+
+$ dvc add data/raw/iris.csv
+To track the changes with git, run:
+	git add data/raw/iris.csv.dvc data/raw/.gitignore
+To enable auto staging, run:
+	dvc config core.autostage true
+
+$ cat data/raw/iris.csv.dvc
+outs:
+- md5: 013d0da08d6506664ce640459139176b
+  size: 3858
+  hash: md5
+  path: iris.csv
+
+$ cat data/raw/.gitignore
+/iris.csv

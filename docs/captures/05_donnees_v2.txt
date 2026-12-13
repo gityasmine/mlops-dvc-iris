@@ -1,0 +1,22 @@
+$ dvc status        # le CSV a changé
+train:
+	changed deps:
+		modified:           data/raw/iris.csv
+data/raw/iris.csv.dvc:
+	changed outs:
+		modified:           data/raw/iris.csv
+
+$ dvc add data/raw/iris.csv && dvc repro
+Running stage 'train':
+Modèle entraîné et sauvegardé dans models/model.pkl (accuracy test = 0.9000)
+
+$ dvc push
+2 files pushed
+$ dvc diff v1 v2
+Modified:
+    data/raw/iris.csv
+    models/model.pkl
+
+files summary: 2 modified
+
+$ dvc metrics diff v1 v2

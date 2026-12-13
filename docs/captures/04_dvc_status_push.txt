@@ -1,0 +1,11 @@
+$ dvc status                # local
+Data and pipelines are up to date.
+
+$ dvc status --cloud        # avant push
+	new:                models/model.pkl
+
+$ dvc push
+1 file pushed
+
+$ dvc status --cloud        # après push
+Cache and remote 'storage' are in sync.
