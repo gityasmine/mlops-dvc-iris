@@ -1,8 +1,13 @@
 stages:
   train:
-    cmd: python train.py data/raw/iris.csv models/model.pkl
+    cmd: python src/train.py data/raw/iris.csv models/model.pkl
     deps:
-      - train.py
+      - src/train.py
       - data/raw/iris.csv
+    params:
+      - train
     outs:
       - models/model.pkl
+    metrics:
+      - metrics.json:
+          cache: false

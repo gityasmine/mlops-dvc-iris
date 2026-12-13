@@ -1,0 +1,28 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python src/train.py data/raw/iris.csv models/model.pkl
+    deps:
+    - path: data/raw/iris.csv
+      hash: md5
+      md5: 013d0da08d6506664ce640459139176b
+      size: 3858
+    - path: src/train.py
+      hash: md5
+      md5: 67128397296312560198cbf5ab75b570
+      size: 1318
+    params:
+      params.yaml:
+        train:
+          n_estimators: 50
+          random_state: 42
+          test_size: 0.2
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: ca10688924b332a81fd2020df551766d
+      size: 21
+    - path: models/model.pkl
+      hash: md5
+      md5: b7c663cb6fa464f1cb1a6e91c8e8634b
+      size: 84561
